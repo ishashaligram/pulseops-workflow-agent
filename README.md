@@ -56,6 +56,10 @@ The Node server hosts the built React app and exposes `/api/health`, `/api/rules
 
 PDF input supports text-based PDFs containing a table with column headers. Image-only scanned PDFs require OCR and fail clearly rather than returning unreliable data.
 
+### Included PDF demo file
+
+Use [`sample-data/pulseops-demo-orders.pdf`](sample-data/pulseops-demo-orders.pdf) to demonstrate the PDF workflow. It contains six synthetic operational records and produces seven expected signals, including a missing owner, blocked order, stale update, overdue records, and high-value reviews. Click **Import data**, select the PDF, and PulseOps analyzes it automatically.
+
 ## Expected spreadsheet fields
 
 The mapper accepts common variants of these columns: `id`, `customer`, `region`, `owner`, `amount`, `status`, `dueDate`, and `lastUpdate`.

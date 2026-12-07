@@ -159,7 +159,22 @@ async function parsePdfTable(file: File): Promise<unknown[][]> {
     for (const item of content.items) { if (!('str' in item) || !item.str.trim()) continue; const y = Math.round(item.transform[5] / 3) * 3; const row = grouped.get(y) || []; row.push({ x: item.transform[4], text: item.str.trim() }); grouped.set(y, row) }
     for (const row of [...grouped.entries()].sort((a, b) => b[0] - a[0]).map(([, tokens]) => tokens.sort((a, b) => a.x - b.x))) lines.push(row)
   }
-  const table = lines.map(tokens => tokens.map(token => token.text)).filter(row => row.length >= 3)
+  const headerIndex = lines.findIndex(tokens => {
+    const labels = tokens.map(token => token.text.toLowerCase())
+    return labels.includes('id') && labels.includes('customer') && labels.includes('status')
+  })
+  if (headerIndex < 0) throw new Error('No table header row was found in this PDF')
+  const headers = lines[headerIndex]
+  const table: unknown[][] = [headers.map(token => token.text)]
+  for (const tokens of lines.slice(headerIndex + 1)) {
+    const row = Array(headers.length).fill('') as string[]
+    for (const token of tokens) {
+      let column = 0
+      headers.forEach((header, index) => { if (token.x >= header.x - 3) column = index })
+      row[column] = row[column] ? `${row[column]} ${token.text}` : token.text
+    }
+    if (row[0] && /^[-A-Z0-9]+$/i.test(row[0])) table.push(row)
+  }
   if (table.length < 2) throw new Error('No readable table was found in this PDF. Use a text-based PDF with column headers.')
   return table
 }
