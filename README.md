@@ -62,7 +62,7 @@ The mapper accepts common variants of these columns: `id`, `customer`, `region`,
 
 ## Recruiter demo recording (2 minutes)
 
-> This demo is designed to work without narration. Add the short caption shown for each step as an editor overlay, or use the provided interface labels when overlays are unavailable.
+> The demo contains no narration, captions, music, or editor overlays. The product interface and the workflow diagram below explain every recorded action.
 
 ### Before recording
 
@@ -72,21 +72,42 @@ The mapper accepts common variants of these columns: `id`, `customer`, `region`,
 4. Keep `orders_december.xlsx` sample data visible; no file preparation is required.
 5. Begin recording on the **Exception workspace** screen.
 
-### Click-by-click script
+### Demo workflow diagram
 
-| Time | Click or action | What to say |
+```mermaid
+flowchart LR
+    A[Exception workspace] -->|Run checks| B[Validate source]
+    B --> C[Critical filter]
+    C --> D[Inspect rule evidence]
+    D -->|Mark reviewed| E[Progress updates]
+    E --> F[Select blocked order]
+    F -->|Resolve exception| G[Open counts update]
+    G --> H[Open status note]
+    H -->|Human approval| I[Approved output]
+    I --> J[PDF / JSON / TXT]
+    J --> K[Audit trail]
+```
+
+The flow proves the complete Task 4 loop: **source → validation → exception → evidence → human decision → structured output → audit record**.
+
+### Silent recording sequence
+
+| Time | Exact screen action | What the viewer can observe |
 | --- | --- | --- |
-| 0:00-0:12 | Do not click yet. Point to **Records checked**, **Open records**, **Critical**, and **Value exposed**. | “PulseOps turns operational spreadsheets into an explainable exception queue. This sample has ten records, six affected orders, and two critical signals.” |
-| 0:12-0:25 | Click **Run checks** in the top-right corner. | “The workflow normalizes the source and evaluates five deterministic business rules. It does not send the file to an external service.” |
-| 0:25-0:38 | In **Review queue**, click **Critical**, then click the **No owner assigned** record. | “Analysts can filter by severity. Every flag shows the exact rule, confidence, source values, and recommended action instead of giving a black-box answer.” |
-| 0:38-0:52 | Point to **Why it was flagged**, **Owner: Unassigned**, and **Recommended action**. | “This record was flagged because its owner is blank. The recommendation is to assign accountability before processing.” |
-| 0:52-1:04 | Click **Mark reviewed**. Point to the changed review percentage. | “A human records the decision. Review progress updates immediately, and the action is written to the audit trail.” |
-| 1:04-1:14 | Click **All**, then select **Order is blocked**. Click **Resolve exception**. | “A reviewer can also resolve a signal. Open counts and the selected record state update in real time.” |
-| 1:14-1:28 | Click **Open full note** in the right-hand Output panel. | “PulseOps converts the findings into a structured operations note, but keeps it as a draft behind a human approval guardrail.” |
-| 1:28-1:38 | Click **Approve note**. Do not download unless you want to demonstrate the file. | “Nothing is published automatically. An analyst must explicitly approve the output.” |
-| 1:38-1:48 | Point to the **PDF**, **JSON**, and **TXT** export buttons. Close the note with **X**. | “The approved note is available in human-readable PDF and machine-readable JSON or text formats.” |
-| 1:48-1:57 | Click the **Activity log** clock icon in the narrow left rail. | “Every automated check and human decision is time-stamped for traceability.” |
-| 1:57-2:00 | End on the audit trail. | “PulseOps is a local-first, explainable workflow agent with structured output, safe errors, and human control.” |
+| 0:00-0:08 | Hold on the complete **Exception workspace**. | Connected source, record totals, critical count, exposed value, review queue and output panel. |
+| 0:08-0:18 | Move the pointer slowly across the four headline metrics. | The scope and current operational risk are visible without explanation. |
+| 0:18-0:28 | Click **Run checks** and wait for the success notification. | A real workflow run completes and refreshes the interface. |
+| 0:28-0:36 | Click the **Critical** filter. | The queue reduces from all signals to the two highest-priority signals. |
+| 0:36-0:49 | Click **No owner assigned**. Point to the rule, confidence, owner value and recommendation. | The flag is transparent and supported by visible record evidence. |
+| 0:49-0:58 | Click **Mark reviewed** and pause. | Review progress changes immediately and the decision is recorded. |
+| 0:58-1:06 | Click **All**, then select **Order is blocked**. | The full queue returns and a second critical scenario is selected. |
+| 1:06-1:15 | Click **Resolve exception** and pause. | The record state and operational totals update in real time. |
+| 1:15-1:25 | Click **Open full note**. Slowly move over the note and approval guardrail. | The exception data has become a structured draft report. |
+| 1:25-1:35 | Click **Approve note** and pause on the Approved state. | The human-in-the-loop publishing control is demonstrated. |
+| 1:35-1:44 | Point to **PDF**, **JSON**, and **TXT**. | The same output supports people and downstream systems. |
+| 1:44-1:50 | Close the note using **X**. | The main workspace returns. |
+| 1:50-1:57 | Click the **Activity log** icon in the left rail. | The governance view opens. |
+| 1:57-2:05 | Move slowly across the latest audit events and end the recording. | Automated checks and human decisions are time-stamped and traceable. |
 
 ### Optional format demonstration
 
@@ -96,39 +117,17 @@ If you have another 15 seconds, return to the workspace and click the dashed **C
 
 - Move the pointer slowly and pause briefly after every click.
 - Do not scroll rapidly; the three-column workspace is designed to remain visible in one frame.
-- Avoid saying “AI predicts.” The current prototype uses transparent deterministic rules.
+- Keep the pointer on the evidence fields long enough for viewers to read them.
 - Do not claim scanned PDF support. Text-based PDF tables are supported; image-only PDFs need OCR.
 - Keep the final recording between 1:50 and 2:10.
-
-### Silent click-only workflow
-
-| Time | Screen action | On-screen caption |
-| --- | --- | --- |
-| 0:00-0:06 | Start on the complete **Exception workspace**. Keep the pointer still. | `PulseOps - Explainable workflow automation` |
-| 0:06-0:13 | Move slowly across **Records checked**, **Open records**, **Critical**, and **Value exposed**. | `Operational risk, summarized instantly` |
-| 0:13-0:22 | Click **Run checks** and wait for the success notification. | `1. Validate and analyze the source` |
-| 0:22-0:29 | Click the **Critical** severity filter. Pause on the two resulting records. | `2. Prioritize critical exceptions` |
-| 0:29-0:40 | Click **No owner assigned**. Move the pointer to **Why it was flagged** and then **Owner: Unassigned**. | `Every flag includes evidence and confidence` |
-| 0:40-0:49 | Move the pointer to **Recommended action**, then click **Mark reviewed**. | `3. Review the recommended action` |
-| 0:49-0:55 | Pause while the review percentage changes. | `Human decisions update progress in real time` |
-| 0:55-1:02 | Click **All**, then click **Order is blocked**. | `One queue for every operational risk` |
-| 1:02-1:10 | Click **Resolve exception** and pause on the updated state. | `4. Resolve and record the decision` |
-| 1:10-1:18 | Click **Open full note** in the Output panel. | `5. Generate a structured status note` |
-| 1:18-1:28 | Slowly move over the generated note and approval guardrail. | `Draft output stays behind human approval` |
-| 1:28-1:36 | Click **Approve note**. Pause on the Approved state. | `6. Human approval required` |
-| 1:36-1:44 | Point to **PDF**, **JSON**, and **TXT** without downloading. | `Export for people and systems` |
-| 1:44-1:49 | Close the note using **X**. | No caption |
-| 1:49-1:55 | Click the **Activity log** icon in the left rail. | `7. Inspect the complete audit trail` |
-| 1:55-2:00 | Slowly move over the latest audit events, then stop. | `Local-first. Explainable. Auditable.` |
 
 #### Silent recording rules
 
 - Use only straight cuts or very short fades; avoid decorative transitions.
-- Keep each caption to one line and place it in the lower-left corner without covering controls.
-- Use a plain font such as Inter or Arial, white text, and a dark translucent background.
 - Show each click with a subtle cursor highlight if the recorder supports it.
 - Do not open the operating-system file picker during the main two-minute recording.
-- Do not include music unless the internship instructions explicitly allow it.
+- Do not add captions, narration, music, or decorative overlays.
+- Keep the final recording between 1:55 and 2:10.
 
 ## Portfolio evidence checklist
 
