@@ -62,6 +62,8 @@ The mapper accepts common variants of these columns: `id`, `customer`, `region`,
 
 ## Recruiter demo recording (2 minutes)
 
+> This demo is designed to work without narration. Add the short caption shown for each step as an editor overlay, or use the provided interface labels when overlays are unavailable.
+
 ### Before recording
 
 1. Run `npm start` and open `http://localhost:4319`.
@@ -97,6 +99,36 @@ If you have another 15 seconds, return to the workspace and click the dashed **C
 - Avoid saying “AI predicts.” The current prototype uses transparent deterministic rules.
 - Do not claim scanned PDF support. Text-based PDF tables are supported; image-only PDFs need OCR.
 - Keep the final recording between 1:50 and 2:10.
+
+### Silent click-only workflow
+
+| Time | Screen action | On-screen caption |
+| --- | --- | --- |
+| 0:00-0:06 | Start on the complete **Exception workspace**. Keep the pointer still. | `PulseOps - Explainable workflow automation` |
+| 0:06-0:13 | Move slowly across **Records checked**, **Open records**, **Critical**, and **Value exposed**. | `Operational risk, summarized instantly` |
+| 0:13-0:22 | Click **Run checks** and wait for the success notification. | `1. Validate and analyze the source` |
+| 0:22-0:29 | Click the **Critical** severity filter. Pause on the two resulting records. | `2. Prioritize critical exceptions` |
+| 0:29-0:40 | Click **No owner assigned**. Move the pointer to **Why it was flagged** and then **Owner: Unassigned**. | `Every flag includes evidence and confidence` |
+| 0:40-0:49 | Move the pointer to **Recommended action**, then click **Mark reviewed**. | `3. Review the recommended action` |
+| 0:49-0:55 | Pause while the review percentage changes. | `Human decisions update progress in real time` |
+| 0:55-1:02 | Click **All**, then click **Order is blocked**. | `One queue for every operational risk` |
+| 1:02-1:10 | Click **Resolve exception** and pause on the updated state. | `4. Resolve and record the decision` |
+| 1:10-1:18 | Click **Open full note** in the Output panel. | `5. Generate a structured status note` |
+| 1:18-1:28 | Slowly move over the generated note and approval guardrail. | `Draft output stays behind human approval` |
+| 1:28-1:36 | Click **Approve note**. Pause on the Approved state. | `6. Human approval required` |
+| 1:36-1:44 | Point to **PDF**, **JSON**, and **TXT** without downloading. | `Export for people and systems` |
+| 1:44-1:49 | Close the note using **X**. | No caption |
+| 1:49-1:55 | Click the **Activity log** icon in the left rail. | `7. Inspect the complete audit trail` |
+| 1:55-2:00 | Slowly move over the latest audit events, then stop. | `Local-first. Explainable. Auditable.` |
+
+#### Silent recording rules
+
+- Use only straight cuts or very short fades; avoid decorative transitions.
+- Keep each caption to one line and place it in the lower-left corner without covering controls.
+- Use a plain font such as Inter or Arial, white text, and a dark translucent background.
+- Show each click with a subtle cursor highlight if the recorder supports it.
+- Do not open the operating-system file picker during the main two-minute recording.
+- Do not include music unless the internship instructions explicitly allow it.
 
 ## Portfolio evidence checklist
 
