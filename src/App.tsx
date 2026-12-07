@@ -47,12 +47,19 @@ export default function App() {
 
   useEffect(() => {
     if (!live) return
-    const events = new EventSource('/api/events')
-    events.addEventListener('connected', () => { setBackendConnected(true); setLastSync(now()) })
-    events.addEventListener('heartbeat', () => { setBackendConnected(true); setLastSync(now()) })
-    events.onerror = () => setBackendConnected(false)
-    const fallback = window.setInterval(() => setLastSync(now()), 5000)
-    return () => { events.close(); window.clearInterval(fallback); setBackendConnected(false) }
+    let cancelled = false
+    const checkHealth = async () => {
+      try {
+        const response = await fetch('/api/health', { cache: 'no-store' })
+        if (!response.ok) throw new Error('Health check failed')
+        if (!cancelled) { setBackendConnected(true); setLastSync(now()) }
+      } catch {
+        if (!cancelled) setBackendConnected(false)
+      }
+    }
+    void checkHealth()
+    const interval = window.setInterval(checkHealth, 15000)
+    return () => { cancelled = true; window.clearInterval(interval); setBackendConnected(false) }
   }, [live])
 
   const notify = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 2600) }

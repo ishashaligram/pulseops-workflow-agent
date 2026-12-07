@@ -2,6 +2,12 @@
 
 PulseOps is an internship-ready prototype that reads an operations spreadsheet, validates its schema, flags exceptions with explainable rules, and drafts a structured status note behind a human approval gate.
 
+## Video demo
+
+▶️ **[Watch the 2-minute PDF workflow demo](demo/pulseops-demo.mp4)**
+
+The silent walkthrough imports the included PDF dataset, filters and reviews exceptions, resolves a critical item, generates the status note, records human approval, and shows the resulting audit trail.
+
 ## Technology stack
 
 - **HTML5** application shell and accessible document structure
