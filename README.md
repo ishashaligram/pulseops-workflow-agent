@@ -60,13 +60,43 @@ PDF input supports text-based PDFs containing a table with column headers. Image
 
 The mapper accepts common variants of these columns: `id`, `customer`, `region`, `owner`, `amount`, `status`, `dueDate`, and `lastUpdate`.
 
-## Recruiter demo (2 minutes)
+## Recruiter demo recording (2 minutes)
 
-1. Start on Overview and explain the business problem in one sentence.
-2. Import a spreadsheet or use the sample dataset, then run the workflow.
-3. Open a priority exception and show the rule, evidence, confidence, and recommendation.
-4. Mark it reviewed and show the decision in the Audit trail.
-5. Open the Status note, explain the approval gate, approve it, and download the note.
+### Before recording
+
+1. Run `npm start` and open `http://localhost:4319`.
+2. Use a 16:9 browser window at 100% zoom.
+3. Close unrelated tabs and disable notification pop-ups.
+4. Keep `orders_december.xlsx` sample data visible; no file preparation is required.
+5. Begin recording on the **Exception workspace** screen.
+
+### Click-by-click script
+
+| Time | Click or action | What to say |
+| --- | --- | --- |
+| 0:00-0:12 | Do not click yet. Point to **Records checked**, **Open records**, **Critical**, and **Value exposed**. | “PulseOps turns operational spreadsheets into an explainable exception queue. This sample has ten records, six affected orders, and two critical signals.” |
+| 0:12-0:25 | Click **Run checks** in the top-right corner. | “The workflow normalizes the source and evaluates five deterministic business rules. It does not send the file to an external service.” |
+| 0:25-0:38 | In **Review queue**, click **Critical**, then click the **No owner assigned** record. | “Analysts can filter by severity. Every flag shows the exact rule, confidence, source values, and recommended action instead of giving a black-box answer.” |
+| 0:38-0:52 | Point to **Why it was flagged**, **Owner: Unassigned**, and **Recommended action**. | “This record was flagged because its owner is blank. The recommendation is to assign accountability before processing.” |
+| 0:52-1:04 | Click **Mark reviewed**. Point to the changed review percentage. | “A human records the decision. Review progress updates immediately, and the action is written to the audit trail.” |
+| 1:04-1:14 | Click **All**, then select **Order is blocked**. Click **Resolve exception**. | “A reviewer can also resolve a signal. Open counts and the selected record state update in real time.” |
+| 1:14-1:28 | Click **Open full note** in the right-hand Output panel. | “PulseOps converts the findings into a structured operations note, but keeps it as a draft behind a human approval guardrail.” |
+| 1:28-1:38 | Click **Approve note**. Do not download unless you want to demonstrate the file. | “Nothing is published automatically. An analyst must explicitly approve the output.” |
+| 1:38-1:48 | Point to the **PDF**, **JSON**, and **TXT** export buttons. Close the note with **X**. | “The approved note is available in human-readable PDF and machine-readable JSON or text formats.” |
+| 1:48-1:57 | Click the **Activity log** clock icon in the narrow left rail. | “Every automated check and human decision is time-stamped for traceability.” |
+| 1:57-2:00 | End on the audit trail. | “PulseOps is a local-first, explainable workflow agent with structured output, safe errors, and human control.” |
+
+### Optional format demonstration
+
+If you have another 15 seconds, return to the workspace and click the dashed **Connected source** area. Show that the picker accepts PDF, XLSX, CSV, TSV, and JSON. Cancel the picker without uploading personal data.
+
+### Recording tips
+
+- Move the pointer slowly and pause briefly after every click.
+- Do not scroll rapidly; the three-column workspace is designed to remain visible in one frame.
+- Avoid saying “AI predicts.” The current prototype uses transparent deterministic rules.
+- Do not claim scanned PDF support. Text-based PDF tables are supported; image-only PDFs need OCR.
+- Keep the final recording between 1:50 and 2:10.
 
 ## Portfolio evidence checklist
 
