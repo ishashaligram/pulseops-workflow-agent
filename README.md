@@ -1,5 +1,7 @@
 # PulseOps — Explainable Workflow Automation Agent
 
+🚀 **[Open the live application](https://pulseops-workflow-agent.vercel.app)**
+
 PulseOps is an internship-ready prototype that reads an operations spreadsheet, validates its schema, flags exceptions with explainable rules, and drafts a structured status note behind a human approval gate.
 
 ## Video demo
@@ -14,7 +16,7 @@ The silent walkthrough imports the included PDF dataset, filters and reviews exc
 - **CSS3** responsive operations-control-room interface
 - **React** component architecture and interactive workflow state
 - **TypeScript** type-safe rules, records, and UI logic
-- **JavaScript / Node.js** production server, health API, rules endpoint, and Server-Sent Events
+- **JavaScript / Node.js** production server, health API, rules endpoint, and serverless-safe health monitoring
 - **Vite** development and optimized production builds
 
 GitHub language statistics identify TypeScript, JavaScript, CSS, and HTML from the repository files. React and Node.js are a library and runtime rather than programming languages, so GitHub identifies them through `package.json` and the repository documentation.
